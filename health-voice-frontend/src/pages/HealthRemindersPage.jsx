@@ -285,38 +285,6 @@ export const HealthRemindersPage = () => {
         </div>
       )}
 
-      {/* Header Banner */}
-      <section className="bg-white border-b border-slate-200/90 shadow-2xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200/80 text-teal-800 text-xs font-semibold uppercase tracking-wider mb-3">
-                <Bell className="w-3.5 h-3.5" />
-                Dịch Vụ Y Tế Thông Minh • Báo Thức Giọng Nói
-              </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Lịch Nhắc Thuốc &amp; Cảnh Báo Âm Thanh Toàn Màn Hình
-              </h1>
-              <p className="text-sm text-slate-600 mt-2 max-w-3xl leading-relaxed">
-                Tự động chuẩn bị trước giọng đọc y tế ân cần theo từng đơn thuốc. Khi đồng hồ điểm đúng giờ,
-                trình duyệt sẽ tự động kích hoạt Popup cảnh báo và phát âm thanh nhắc nhở chuẩn xác.
-              </p>
-            </div>
-
-            {/* Notification Permission Pill */}
-            {notifPermission !== 'granted' && (
-              <button
-                onClick={handleRequestNotification}
-                className="shrink-0 flex items-center gap-2 px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold shadow-xs transition t-btn-press"
-              >
-                <AlertTriangle className="w-4 h-4" />
-                Bật Thông Báo Desktop
-              </button>
-            )}
-          </div>
-        </div>
-      </section>
-
       {/* Main Content Layout */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -468,13 +436,24 @@ export const HealthRemindersPage = () => {
                   Danh Sách Lịch Uống Thuốc ({reminders.length})
                 </h2>
               </div>
-              <button
-                onClick={fetchReminders}
-                className="text-xs text-slate-600 hover:text-teal-800 flex items-center gap-1 font-semibold transition t-btn-press"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-                Làm mới
-              </button>
+              <div className="flex items-center gap-3">
+                {notifPermission !== 'granted' && (
+                  <button
+                    onClick={handleRequestNotification}
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-xs font-bold shadow-xs transition t-btn-press"
+                  >
+                    <AlertTriangle className="w-3.5 h-3.5" />
+                    Bật Thông Báo Desktop
+                  </button>
+                )}
+                <button
+                  onClick={fetchReminders}
+                  className="text-xs text-slate-600 hover:text-teal-800 flex items-center gap-1 font-semibold transition t-btn-press"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  Làm mới
+                </button>
+              </div>
             </div>
 
             {isLoading ? (
