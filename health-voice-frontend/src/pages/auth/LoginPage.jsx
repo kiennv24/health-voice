@@ -178,36 +178,6 @@ export default function LoginPage() {
               Đăng ký ngay
             </Link>
           </p>
-
-          {/* Tài khoản mẫu trải nghiệm nhanh */}
-          <div className="mt-8 pt-6 border-t border-slate-200">
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2.5 text-center">
-              Tài khoản mẫu trải nghiệm (Mật khẩu: 123456)
-            </p>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={() => setForm({ username: 'kiennv', password: 'password123' === '' ? '' : '123456' })}
-                className="p-2 text-center rounded-md border border-slate-200 hover:border-teal-600 hover:bg-teal-50 transition text-xs font-medium text-slate-700 hover:text-teal-900"
-              >
-                👤 Bệnh nhân<br /><span className="text-[10px] text-slate-400 font-mono">kiennv</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setForm({ username: 'bs_nguyentuanminh', password: '123456' })}
-                className="p-2 text-center rounded-md border border-slate-200 hover:border-teal-600 hover:bg-teal-50 transition text-xs font-medium text-slate-700 hover:text-teal-900"
-              >
-                🩺 Bác sĩ<br /><span className="text-[10px] text-slate-400 font-mono">bs_nguyentuanminh</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setForm({ username: 'admin', password: '123456' })}
-                className="p-2 text-center rounded-md border border-slate-200 hover:border-teal-600 hover:bg-teal-50 transition text-xs font-medium text-slate-700 hover:text-teal-900"
-              >
-                🛡️ Quản trị<br /><span className="text-[10px] text-slate-400 font-mono">admin</span>
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </div>
